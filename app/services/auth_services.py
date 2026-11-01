@@ -22,10 +22,10 @@ def service_register(name: str, last_name: str, email: str, password: str, db: S
         "name": name,
         "last_name": last_name,
         "email": email,
-        "password": hash_password(password=password),
-        "is_activate": True,
+        "hashed_password": hash_password(password=password),
+        "is_active": True,
         "is_verified": False,
-        "created_at": datetime.utcnow().isoformat(),
+        "created_at": datetime.utcnow(),
     }
 
     repo.create(user_data)
@@ -40,11 +40,11 @@ def service_login(email: str, password: str, db: Session):
     existing = repo.get_by_email(email=email)
     if not existing:
         raise HTTPException(
-            status_code=status.HTTP_409_CONFLICT,
+            status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Email already not registered"
         )
 
-    verity_password(password=password, correct_password=existing.password)
+    verity_password(password=password, correct_password=existing.hashed_password)
 
     return {
         "access_token": create_token(user=existing),
@@ -52,7 +52,7 @@ def service_login(email: str, password: str, db: Session):
     }
 
 
-def service_me(token, db: Session):
+def service_me(token: str, db: Session):
     repo = UserRepository(db=db)
     
     existing = repo.get_by_id(user_id=get_user_of_token(token=token))

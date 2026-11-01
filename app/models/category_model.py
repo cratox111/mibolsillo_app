@@ -10,12 +10,12 @@ class Category(Base):
 
     id: Mapped[str] = mapped_column(String, primary_key=True)
 
-    user_id: Mapped[str] = mapped_column(ForeignKey("users.id"))
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id"), nullable=True)
 
     name: Mapped[str] = mapped_column(
         String,
         nullable=False,
-        unique=True
+        unique=False
     )
 
     color: Mapped[str] = mapped_column(
@@ -30,7 +30,11 @@ class Category(Base):
         default=datetime.utcnow
     )
 
-    parent: Mapped["User"] = relationship(back_populates="category")
+    is_system: Mapped[bool] = mapped_column(
+        Boolean
+    )
+
+    user: Mapped["User"] = relationship(back_populates="category")
 
 
 

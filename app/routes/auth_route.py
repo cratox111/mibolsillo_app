@@ -13,7 +13,7 @@ router = APIRouter(prefix="/auth", tags=["auth"])
 
 
 
-@router.post("/register", response_model=UserCreate, status_code=201)
+@router.post("/register", status_code=201)
 async def register(user: UserCreate, db: Session = Depends(get_db)):
     return service_register(
         name=user.name,

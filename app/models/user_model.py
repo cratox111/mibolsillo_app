@@ -17,7 +17,7 @@ class User(Base):
         nullable=False
     )
 
-    password: Mapped[str] = mapped_column(
+    hashed_password: Mapped[str] = mapped_column(
         String(100),
         nullable=False
     )
@@ -32,7 +32,7 @@ class User(Base):
         nullable=False
     )
 
-    is_activate: Mapped[bool] = mapped_column(
+    is_active: Mapped[bool] = mapped_column(
         Boolean,
         nullable=False,
         default=True
@@ -50,4 +50,4 @@ class User(Base):
         default=datetime.utcnow
     )
 
-    category: Mapped[List["Category"]] = relationship(back_populates="parent")
+    category: Mapped[List["Category"]] = relationship(back_populates="user")
