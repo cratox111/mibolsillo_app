@@ -16,7 +16,7 @@ def hash_password(password):
     return password_hashed
 
 
-def verity_password(password, correct_password):
+def verify_password(password, correct_password):
     if not pwd_hash.verify(password, correct_password):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,

@@ -13,7 +13,10 @@ router = APIRouter(prefix="/categories", tags=["category"])
 
 @router.get(path="/")
 async def get_all_categories(token: str = Depends(oauth), db: Session = Depends(get_db)):
-    return service_get_all_categories(db=db)
+    return service_get_all_categories(
+        user_id=get_user_of_token(token=token), 
+        db=db
+    )
 
 
 @router.get(path="/{category_name}")
@@ -25,7 +28,7 @@ async def get_category(category_name: str, token: str = Depends(oauth), db: Sess
     )
 
 
-@router.post(path="/", response_model=CategoryResponse, status_code=201)
+@router.post(path="/", status_code=201)
 async def add_category(date_category: CategoryCreate, token: str = Depends(oauth), db: Session = Depends(get_db)):
     return service_add_category(
         category_name=date_category.name,
@@ -39,5 +42,6 @@ async def add_category(date_category: CategoryCreate, token: str = Depends(oauth
 async def delete_category(category_name: str, token: str = Depends(oauth), db: Session = Depends(get_db)):
     return service_delete_category(
         category_name=category_name, 
+        user_id=get_user_of_token(token=token),
         db=db
     )

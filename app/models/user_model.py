@@ -51,3 +51,4 @@ class User(Base):
     )
 
     category: Mapped[List["Category"]] = relationship(back_populates="user")
+    expense: Mapped[List["Expense"]] = relationship(back_populates="user")

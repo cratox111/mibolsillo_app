@@ -31,10 +31,13 @@ class Category(Base):
     )
 
     is_system: Mapped[bool] = mapped_column(
-        Boolean
+        Boolean,
+        default=False
     )
 
     user: Mapped["User"] = relationship(back_populates="category")
+    expense: Mapped["Expense"] = relationship(back_populates="category")
+    
 
 
 

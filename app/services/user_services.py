@@ -13,7 +13,7 @@ def services_user_delete(email: str, db: Session):
             detail="Email already not registered"
         )
 
-    UserRepository.delete(email)
+    repo.delete(user_email=email)
 
     return {"msg": "Usuario eliminado correctamente"}
     

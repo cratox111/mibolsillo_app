@@ -4,7 +4,7 @@ from uuid import uuid4
 from sqlalchemy.orm import Session
 
 from app.repositories.user_repositories import UserRepository
-from app.core.security import hash_password, verity_password, create_token, get_user_of_token
+from app.core.security import hash_password, verify_password, create_token, get_user_of_token
 
 
 def service_register(name: str, last_name: str, email: str, password: str, db: Session) -> dict:
@@ -44,7 +44,13 @@ def service_login(email: str, password: str, db: Session):
             detail="Email already not registered"
         )
 
-    verity_password(password=password, correct_password=existing.hashed_password)
+    if existing.is_active != True:
+        raise HTTPException(
+                    status_code=status.HTTP_401_UNAUTHORIZED,
+                    detail="User inactive"
+                )
+
+    verify_password(password=password, correct_password=existing.hashed_password)
 
     return {
         "access_token": create_token(user=existing),
