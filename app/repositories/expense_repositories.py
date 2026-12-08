@@ -27,7 +27,7 @@ class ExpenseRepository:
 
 
     def update(self, expense_id: str, update_data: dict) -> Optional[Expense]:
-            db_expense = self.get_by_id(category_id=expense_id)
+            db_expense = self.get_by_id(expense_id=expense_id)
     
             if not db_expense:
                 return None

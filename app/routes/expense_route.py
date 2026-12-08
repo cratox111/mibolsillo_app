@@ -19,7 +19,7 @@ async def router_get_all_category(token: Session = Depends(oauth), db: Session =
 
 
 @router.get("/{expense_id}")
-async def router_get_category(expense_id: str, token: Session = Depends(oauth), db: Session = Depends(get_db)):
+async def router_get_category(expense_id: str, token: str = Depends(oauth), db: Session = Depends(get_db)):
     return service_get_expense(
         user_id=get_user_of_token(token=token),
         expense_id=expense_id,
@@ -28,7 +28,7 @@ async def router_get_category(expense_id: str, token: Session = Depends(oauth), 
 
 
 @router.post("/")
-async def router_create_expense(data: ExpenseCreate, token: Session = Depends(oauth), db: Session = Depends(get_db)):
+async def router_create_expense(data: ExpenseCreate, token: str = Depends(oauth), db: Session = Depends(get_db)):
     return service_create_expense(
         amount=data.amount,
         note=data.note,
@@ -40,7 +40,7 @@ async def router_create_expense(data: ExpenseCreate, token: Session = Depends(oa
 
 
 @router.delete("/{expense_id}")
-async def router_get_category(expense_id: str, token: Session = Depends(oauth), db: Session = Depends(get_db)):
+async def router_get_category(expense_id: str, token: str = Depends(oauth), db: Session = Depends(get_db)):
     return service_delete_expense(
         user_id=get_user_of_token(token=token),
         expense_id=expense_id,
