@@ -8,8 +8,13 @@ class CategoryRepository:
         self.db = db
 
 
-    def get_categories(self):
-        return self.db.query(Category).all()
+    def get_for_user(self, user_id: str):
+        return (
+            self.db.query(Category).filter(
+                (Category.user_id == user_id) | (Category.is_system == True)
+            )
+            .all()
+        )
     
 
     def get_by_id(self, category_id: str) -> Optional[Category]:
@@ -51,3 +56,11 @@ class CategoryRepository:
         self.db.delete(db_category)
         self.db.commit()
         return True
+
+
+    def get_system_by_name(self, name: str):
+        return (
+            self.db.query(Category)
+            .filter(Category.name == name, Category.is_system == True)
+            .first()
+        )

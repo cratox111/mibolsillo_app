@@ -3,20 +3,13 @@ from sqlalchemy.orm import Session
 from uuid import uuid4
 
 from app.repositories.category_repositories import CategoryRepository
+from app.core.system_categories import SYSTEM_CATEGORIES
 
 
 def service_get_all_categories(user_id: str, db: Session):
     repo = CategoryRepository(db=db)
-    categories = repo.get_categories()
-
-    my_categories = []
-
-    for c in categories:
-        if c.user_id == user_id:
-            my_categories.append(c)
-
-
-    return my_categories
+    
+    return repo.get_for_user(user_id=user_id)
 
 
 def service_get_category(user_id: str, category_name: str, db: Session):
@@ -79,3 +72,18 @@ def service_delete_category(user_id: str, category_name: str, db: Session):
     repo.delete(category_name=category_name)
 
     return {"msg": "Category deleted successfully"}
+
+
+def seed_system_categories(db: Session):
+    repo = CategoryRepository(db)
+    for cat in SYSTEM_CATEGORIES:
+        
+        existing = repo.get_system_by_name(cat["name"])
+        if not existing:
+            repo.create({
+                "id": str(uuid4()),
+                "user_id": None,
+                "name": cat["name"],
+                "color": cat["color"],
+                "is_system": True,
+            })

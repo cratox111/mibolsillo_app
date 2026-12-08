@@ -1,12 +1,27 @@
 from fastapi import FastAPI
-from app.routes import auth_route, category_route, user_route
+from contextlib import asynccontextmanager
+
+from app.routes import auth_route, category_route, user_route, expense_route
+from app.core.db import SessionLocal
+from app.services.category_services import seed_system_categories
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    db = SessionLocal()
+    try:
+        seed_system_categories(db)
+    finally:
+        db.close()
+    
+    yield
 
 
-app = FastAPI()
+app = FastAPI(lifespan=lifespan)
 
 app.include_router(auth_route.router)
 app.include_router(user_route.router)
 app.include_router(category_route.router)
+app.include_router(expense_route.router)
 
 
 @app.get('/')
