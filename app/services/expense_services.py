@@ -69,16 +69,17 @@ def service_delete_expense(user_id: str, expense_id: str, db: Session):
 
     expense = repo.get_by_id(expense_id=expense_id)
 
+    if not expense:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND, 
+                detail="Expense not found")
+    
     if expense.user_id != user_id:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="You do not own this Expense"
         )
 
-    if not expense:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND, 
-            detail="Expense not found")
 
     repo.delete(expense_id=expense_id)
 

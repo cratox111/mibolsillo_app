@@ -1,5 +1,5 @@
 from sqlalchemy.orm import Mapped, mapped_column, relationship
-from sqlalchemy import String, Boolean, DateTime
+from sqlalchemy import String, Boolean, DateTime, ForeignKey
 from datetime import datetime
 from typing import List
 
@@ -50,5 +50,7 @@ class User(Base):
         default=datetime.utcnow
     )
 
-    category: Mapped[List["Category"]] = relationship(back_populates="user")
-    expense: Mapped[List["Expense"]] = relationship(back_populates="user")
+
+    category: Mapped[List["Category"]] = relationship(back_populates="user", cascade="all, delete-orphan")
+    expense: Mapped[List["Expense"]] = relationship(back_populates="user", cascade="all, delete-orphan")
+    saving: Mapped[List["SavingsGoal"]] = relationship(back_populates="user", cascade="all, delete-orphan")

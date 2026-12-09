@@ -1,11 +1,23 @@
 from typing import Optional
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, joinedload
 from app.models.user_model import User
 
 
 class UserRepository:
     def __init__(self, db: Session):
         self.db = db
+
+    def get_by_id_with_relations(self, user_id: str):
+        return (
+            self.db.query(User)
+            .options(
+                joinedload(User.category),
+                joinedload(User.expense),
+                joinedload(User.saving),
+            )
+            .filter(User.id == user_id)
+            .first()
+        )
 
     def get_by_id(self, user_id: str) -> Optional[User]:
         return self.db.query(User).filter(User.id == user_id).first()

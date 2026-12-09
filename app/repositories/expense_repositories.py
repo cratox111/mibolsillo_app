@@ -9,8 +9,7 @@ class ExpenseRepository:
 
 
     def get_for_user(self, user_id: str):
-        return (
-            self.db.query(Expense).filter(Expense.user_id == user_id)).all()
+        return self.db.query(Expense).filter(Expense.user_id == user_id).all()
         
     
     def get_by_id(self, expense_id: str) -> Optional[Expense]:

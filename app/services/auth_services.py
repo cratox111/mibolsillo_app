@@ -60,16 +60,18 @@ def service_login(email: str, password: str, db: Session):
 
 def service_me(token: str, db: Session):
     repo = UserRepository(db=db)
-    
-    existing = repo.get_by_id(user_id=get_user_of_token(token=token))
 
-    if not existing:
+    user = repo.get_by_id_with_relations(
+        user_id=get_user_of_token(token=token)
+    )
+
+    if not user:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Not token"
         )
 
-    return existing
+    return user
 
 
     

@@ -11,7 +11,7 @@ router = APIRouter(prefix="/expense", tags=["Expense"])
 
 
 @router.get("/")
-async def router_get_all_category(token: Session = Depends(oauth), db: Session = Depends(get_db)):
+async def router_get_all_category(token: str = Depends(oauth), db: Session = Depends(get_db)):
     return service_get_all_expense(
         user_id=get_user_of_token(token=token),
         db=db
