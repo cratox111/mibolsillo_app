@@ -8,6 +8,13 @@ from app.repositories.savings_goal_repositories import SavingsGoalRepository
 from app.repositories.user_repositories import UserRepository
 
 
+
+def services_get_all_savingsgoal(user_id: str, db: Session):
+    repo = SavingsGoalRepository(db=db)
+
+    return repo.get_for_user(user_id=user_id)
+
+
 def services_add_savingsgoal(month: str, target_amount: Decimal, user_id: str, db: Session):
     repo = SavingsGoalRepository(db=db)
     repo_user = UserRepository(db=db)
@@ -33,5 +40,8 @@ def services_add_savingsgoal(month: str, target_amount: Decimal, user_id: str, d
     })
 
     return {"msg": "SavingsGoal creada"}
+
+
+
 
     

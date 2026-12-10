@@ -14,6 +14,24 @@ def service_get_all_expense(user_id: str, db: Session):
     return repo.get_for_user(user_id=user_id)
 
 
+def service_get_expense_for_month(month: str, user_id: str, db: Session):
+    repo = ExpenseRepository(db=db)
+
+    expense_list = repo.get_for_user(user_id=user_id)
+    expense_list_of_month = []
+
+    for e in expense_list:
+        expense = str(e.date)
+        if expense[0:7] == month:
+            expense_list_of_month.append(e)
+
+    if not expense_list_of_month:
+        return {"msg": "no expenses this month"}
+    
+    return expense_list_of_month
+
+
+
 def service_get_expense(user_id: str, expense_id: str, db: Session):
     repo = ExpenseRepository(db=db)
 
