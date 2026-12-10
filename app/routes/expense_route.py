@@ -11,7 +11,7 @@ router = APIRouter(prefix="/expense", tags=["Expense"])
 
 
 @router.get("/")
-async def router_get_all_category(token: str = Depends(oauth), db: Session = Depends(get_db)):
+async def router_get_all_expense(token: str = Depends(oauth), db: Session = Depends(get_db)):
     return service_get_all_expense(
         user_id=get_user_of_token(token=token),
         db=db
@@ -19,7 +19,7 @@ async def router_get_all_category(token: str = Depends(oauth), db: Session = Dep
 
 
 @router.get("/{expense_id}")
-async def router_get_category(expense_id: str, token: str = Depends(oauth), db: Session = Depends(get_db)):
+async def router_get_expense(expense_id: str, token: str = Depends(oauth), db: Session = Depends(get_db)):
     return service_get_expense(
         user_id=get_user_of_token(token=token),
         expense_id=expense_id,
@@ -28,7 +28,7 @@ async def router_get_category(expense_id: str, token: str = Depends(oauth), db: 
 
 
 @router.get("/e/{month}")
-async def router_get_category(month: str, token: str = Depends(oauth), db: Session = Depends(get_db)):
+async def router_get_expense(month: str, token: str = Depends(oauth), db: Session = Depends(get_db)):
     return service_get_expense_for_month(
         user_id=get_user_of_token(token=token),
         month=month,

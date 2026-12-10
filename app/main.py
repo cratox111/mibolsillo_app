@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from contextlib import asynccontextmanager
 
-from app.routes import auth_route, category_route, user_route, expense_route, savingsgoal_route
+from app.routes import auth_route, category_route, user_route, expense_route, savingsgoal_route, dashboard_route
 from app.core.db import SessionLocal
 from app.services.category_services import seed_system_categories
 
@@ -23,6 +23,7 @@ app.include_router(user_route.router)
 app.include_router(category_route.router)
 app.include_router(expense_route.router)
 app.include_router(savingsgoal_route.router)
+app.include_router(dashboard_route.router)
 
 @app.get('/')
 async def root():

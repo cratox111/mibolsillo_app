@@ -5,7 +5,7 @@ from app.core.security import oauth
 from app.core.db import get_db
 from app.core.security import get_user_of_token
 from app.services.savingsgoal_services import services_add_savingsgoal, services_get_all_savingsgoal
-from app.schemas.savingsgoal_service import SavingsGoalCreate
+from app.schemas.savingsgoal_schema import SavingsGoalCreate
 
 router = APIRouter(prefix="/savingsgoal", tags=["savingsgoal"])
 

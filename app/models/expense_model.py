@@ -1,7 +1,7 @@
 from sqlalchemy.orm import mapped_column, Mapped, relationship
-from sqlalchemy import String, Boolean, DateTime, ForeignKey, Numeric
+from sqlalchemy import String, DateTime, ForeignKey, Numeric
 from decimal import Decimal
-from datetime import datetime
+from datetime import datetime, date
 
 from app.core.db import Base
 
@@ -23,7 +23,7 @@ class Expense(Base):
     )
 
     date: Mapped[datetime] = mapped_column(
-        DateTime,
+        date,
         nullable=False,
     )
 
